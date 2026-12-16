@@ -1,0 +1,14 @@
+from django.contrib import admin
+from django_tenants.admin import TenantAdminMixin
+from .models import Client, Domain
+
+@admin.register(Client)
+class ClientAdmin(TenantAdminMixin, admin.ModelAdmin):
+    list_display = ('name', 'schema_name', 'slug', 'academic_system', 'plan', 'is_active', 'created_on')
+    search_fields = ('name', 'schema_name', 'slug', 'email')
+    list_filter = ('academic_system', 'plan', 'is_active')
+
+@admin.register(Domain)
+class DomainAdmin(admin.ModelAdmin):
+    list_display = ('domain', 'tenant', 'is_primary')
+    search_fields = ('domain',)
