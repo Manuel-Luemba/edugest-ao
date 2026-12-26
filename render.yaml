@@ -19,3 +19,7 @@ services:
         generateValue: true
       - key: DATABASE_URL
         sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://edugest-ao.vercel.app
+      - key: ADMIN_URL
+        value: gestao-interna-edugest/

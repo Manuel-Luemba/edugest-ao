@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.decorators import api_view, permission_classes
@@ -28,7 +29,7 @@ def current_school_info(request):
     })
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),
     path('api/school/info/', current_school_info, name='school-info'),
     path('api/auth/', include('apps.authentication.urls')),
     path('api/academic/', include('apps.academic.urls')),

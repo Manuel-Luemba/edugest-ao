@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.decorators import api_view, permission_classes
@@ -48,7 +49,7 @@ def public_verify_document(request):
     return Response({'is_valid': False, 'message': 'Documento não localizado no registo oficial.'}, status=404)
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path(settings.ADMIN_URL, admin.site.urls),
     path('api/saas/', include('apps.customers.urls')),
     path('api/auth/', include('apps.authentication.urls')),
     path('api/academic/documents/verify/', public_verify_document, name='public-verify-document'),
